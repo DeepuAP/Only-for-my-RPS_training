@@ -1,0 +1,111 @@
+Day 1
+
+Windows domain fundamentals
+
+Domain vs workgroup concept
+
+Domain Controller basics
+
+DNS role in domain
+
+Client OS domain join
+
+Basic networking and IP configuration
+
+Ping tests and connectivity checks
+
+Day 2
+
+Application packaging fundamentals
+
+Interactive vs non-interactive installations
+
+Silent install switches (MSI / EXE)
+
+Reboot suppression concepts
+
+Windows deployment concepts
+
+SCCM vs Intune overview
+
+Required vs Available app assignments
+
+Publish vs Assign concept
+
+Day 3
+
+Intune Management Extension (IME) workflow
+
+End-to-end app deployment flow
+
+Detection rules concept
+
+Return codes and install status
+
+LOB apps vs Win32 apps
+
+Registry detection methods
+
+Registry paths for installed apps
+
+GUID concept
+
+MSI logging and Event Viewer troubleshooting
+
+Dynamic groups and assignment groups
+
+Day 4
+
+Active Directory Users and Computers (ADUC)
+
+Create users, groups, and OUs
+
+Move computer objects to OU
+
+Domain login verification
+
+SYSVOL and script paths
+
+GPO creation and linking
+
+MSI deployment using GPO
+
+gpupdate and gpresult verification
+
+GPO troubleshooting
+
+Day 5
+
+PowerShell deployment basics
+
+Silent MSI install and uninstall commands
+
+File copy, move, delete operations
+
+Registry create, modify, delete using PowerShell
+
+Service start and stop commands
+
+Process check and kill commands
+
+MSI logging with PowerShell
+
+Environment variables usage
+
+Day 6
+
+Scheduled Tasks configuration
+
+PowerShell script automation
+
+Execution policy bypass
+
+Run with highest privileges
+
+Script-based cleanup automation
+
+Deployment toolkit folder structure
+
+Install.ps1 and Uninstall.ps1 scripting
+
+Basic deployment platform concepts
