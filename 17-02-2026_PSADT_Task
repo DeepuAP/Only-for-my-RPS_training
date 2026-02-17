@@ -1,0 +1,49 @@
+## ================================================
+## PRE-INSTALLATION
+## ================================================
+
+Show-InstallationWelcome -CloseApps '7zFM','7zG' -AllowDefer -DeferTimes 2
+
+Show-InstallationProgress -StatusMessage "Preparing to install 7-Zip..."
+
+## Detect existing install
+$existing = Get-InstalledApplication -Name "7-Zip"
+
+if ($existing) {
+    Write-Log "7-Zip already installed. Version: $($existing.DisplayVersion)"
+}
+
+## ================================================
+## INSTALLATION
+## ================================================
+
+If (-not $existing) {
+
+    Write-Log "Installing 7-Zip MSI"
+
+    Execute-MSI -Action Install -Path "7zip.msi" -Parameters "/qn /norestart"
+
+    If ($mainExitCode -eq 0) {
+        Write-Log "7-Zip installed successfully"
+    }
+    ElseIf ($mainExitCode -eq 3010) {
+        Write-Log "7-Zip installed — reboot required"
+        Exit-Script -ExitCode 3010
+    }
+    Else {
+        Write-Log "7-Zip install failed with exit code $mainExitCode"
+        Exit-Script -ExitCode 1603
+    }
+
+}
+Else {
+    Write-Log "Skipping install — already present"
+}
+
+## ================================================
+## POST-INSTALLATION
+## ================================================
+
+Show-InstallationProgress -StatusMessage "7-Zip installation completed"
+
+Exit-Script -ExitCode 0
